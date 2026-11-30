@@ -4,6 +4,14 @@ Changes of the yuf skeleton, newest first. A new project copies the skeleton onc
 yuf's [UPGRADE.md](https://github.com/Actra-AG/yuf/blob/main/UPGRADE.md) in existing projects instead. Older
 versions: see the Git tags.
 
+## v1.19.0 (2026-11-30)
+
+- Requires `actra/yuf` ^9.0 (`SessionSettings(sameSiteMode:)` replaces `isSameSiteStrict:`, form posts from other
+  sites are refused unless the route sets `acceptsCrossSitePost: true`; the skeleton uses neither).
+- New error doc `app/error_docs/continue.html`: the "Continue" page for links from other sites to routes with
+  `requiresStrictContext`. `public/index.php` shows in a comment how a project with login turns on
+  `SameSiteModeEnum::LAX_WITH_STRICT_COMPANION`.
+
 ## v1.18.10 (2026-11-26)
 
 - Requires `actra/yuf` ^8.22 (`allowedDomains` accepts `*.example.ch` and a `HostPolicy`, required

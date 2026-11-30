@@ -51,7 +51,7 @@ app/
     html/welcome.html       # content of /auto/ (default file of /auto/)
     html/about.html         # content of /auto/about.html (no view)
     templates/default.html  # page layout of this view group
-  error_docs/               # error pages (debug, not found, unauthorized, default)
+  error_docs/               # error pages (debug, not found, unauthorized, default, continue)
   cache/, logs/             # created at runtime (not committed)
 AGENTS.md                   # instructions for developers and AI assistants (refers to the coding standard)
 CLAUDE.md                   # makes Claude Code read AGENTS.md
