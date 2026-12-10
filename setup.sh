@@ -34,8 +34,9 @@ name="${1:-$(ask "Project name (lowercase letters, digits and hyphens, the site 
 [[ ! -e "$name" ]] || fail "'$name' already exists in $(pwd)."
 
 company="${2:-$(ask "Copyright holder (your company or name): ")}"
-# The value goes into PHP comments and a PHP string: no quotes, $, backslashes or comment ends
-forbidden='["$`\\]|\*/'
+# The value goes into PHP comments and a single-quoted PHP string: no quotes or apostrophes, $, backticks,
+# backslashes or comment ends
+forbidden='["'"'"'$`\\]|\*/'
 [[ -n "$company" && ! "$company" =~ $forbidden ]] || fail "Invalid copyright holder '$company'."
 
 if [[ $# -ge 2 ]]; then
