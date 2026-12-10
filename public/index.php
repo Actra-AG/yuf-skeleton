@@ -23,6 +23,7 @@ App::fromEnvironment(envFilePath: __DIR__ . '/../.env.php', copyrightYear: 2026)
     ->withHtmlRoute(
         path: '/',
         viewGroup: 'frontend',
+        requiresLogin: false,
         viewFactory: new ViewMap()->add(
             fileTitle: 'index',
             create: fn(ViewContext $context): BaseView => new IndexView(context: $context),
@@ -30,15 +31,17 @@ App::fromEnvironment(envFilePath: __DIR__ . '/../.env.php', copyrightYear: 2026)
     )
     // Automatic detection by file name (no viewFactory, nothing registered): /auto/<name>.html uses the class
     // app\view\auto\php\<name> if it exists, otherwise html/<name>.html is rendered without view
-    ->withHtmlRoute(path: '/auto/', viewGroup: 'auto', defaultFileTitle: 'welcome')
+    ->withHtmlRoute(path: '/auto/', viewGroup: 'auto', requiresLogin: false, defaultFileTitle: 'welcome')
     // No PHP session needed for this example. A project with login keeps the session when links from other sites
     // (webmail, chat) are opened:
     //   ->withFileSessions(sessionSettings: new SessionSettings(
     //       sameSiteMode: SameSiteModeEnum::LAX_WITH_STRICT_COMPANION,
     //   ))
-    // and guards its routes: ->withStrictContextByDefault() before the routes (backend-only projects) or
-    // requiresStrictContext: true per route; such links then get app/error_docs/continue.html. Routes that receive
-    // posts from other sites (identity provider, payment provider) need acceptsCrossSitePost: true. See
-    // vendor/actra/yuf/docs/session-and-login.md, section "Session cookie and links from other sites".
+    // (session cookie "__Host-<individualName or PHPSESSID>") and guards its routes: ->withStrictContextByDefault()
+    // before the routes (backend-only projects) or requiresStrictContext: true per route; such links then get
+    // app/error_docs/continue.html. Routes that receive posts from other sites (identity provider, payment provider)
+    // need acceptsCrossSitePost: true. See vendor/actra/yuf/docs/session-and-login.md, section "Session cookie and
+    // links from other sites". The routes of its login area set requiresLogin: true (other public pages of the route,
+    // e.g. the password reset, in publicFileTitles:).
     ->withoutSession()
     ->run();

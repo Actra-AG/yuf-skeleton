@@ -16,8 +16,8 @@ For `https://my-project.ddev.site/` (`/index.html` redirects to `/`, so each pag
 
 1. `public/index.php` creates the application with `App::fromEnvironment()` (it reads `.env.php`), adds the language
    and the routes with `withLanguage()` and `withHtmlRoute()`, and runs it.
-2. The route `/` with the view group `frontend` matches. The file name defaults to `index.html`
-   (`defaultFileTitle: 'index'`).
+2. The route `/` with the view group `frontend` matches. It is public (`requiresLogin: false`). The file name defaults
+   to `index.html` (`defaultFileTitle: 'index'`).
 3. The `ViewMap` of the route maps the file name `index` to the view `app\view\frontend\IndexView`; yuf creates it with
    the `ViewContext` of the request. Its `execute()` method sets the values for the page.
 4. The template `templates/default.html` is rendered, and `<tst:loadSubTpl tplfile="{this}"/>` includes the content
@@ -73,10 +73,11 @@ The example uses none of them; add them when the project needs them (details in
 [views.md](../vendor/actra/yuf/docs/views.md)):
 
 - **Login page:** `->withLoginTarget(loginTarget: LoginTarget::local(path: '/login.html'))` in `public/index.php`
-  redirects visitors without a login from a protected page to the login page with `?returnTo=…`; the login page
-  redirects back to `LoginRedirect::findReturnPath()` (see
-  [session-and-login.md](../vendor/actra/yuf/docs/session-and-login.md)). A login page on another host of the same
-  server is possible with `LoginTarget::remote(url:, loginHandOver:, handOverPath:)` (see
+  redirects visitors without a login from the pages of a route with `requiresLogin: true` to the login page with
+  `?returnTo=…` (other public pages of the route in `publicFileTitles:`); the login page redirects back to
+  `LoginRedirect::findReturnPath()` (see [session-and-login.md](../vendor/actra/yuf/docs/session-and-login.md)). A
+  login page on another host of the same server is possible with
+  `LoginTarget::remote(url:, loginHandOver:, handOverPath:, rateLimiter: $app->getRateLimiter())` (see
   [session-and-login.md](../vendor/actra/yuf/docs/session-and-login.md#login-on-another-host)).
 - **Navigation:** `->withNavigation(navigationProvider: …)` in `public/index.php` builds the navigation per request;
   views read it with `$this->context->getNavigation()`.

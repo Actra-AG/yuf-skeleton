@@ -62,7 +62,7 @@ final readonly class TestApplication
                 copyrightYear: 2026,
                 documentRoot: $this->workDirectory . 'public/',
                 frameworkDirectory: $projectDirectory . 'vendor/actra/yuf/src/',
-                baseDirectory: $this->workDirectory,
+                baseDirectory: $projectDirectory,
                 appDirectory: $appDirectory,
                 cacheDirectory: $this->workDirectory . 'cache/',
                 errorDocsDirectory: $appDirectory . 'error_docs/',
@@ -81,12 +81,13 @@ final readonly class TestApplication
             ->withHtmlRoute(
                 path: '/',
                 viewGroup: 'frontend',
+                requiresLogin: false,
                 viewFactory: new ViewMap()->add(
                     fileTitle: 'index',
                     create: fn(ViewContext $context): BaseView => new IndexView(context: $context),
                 ),
             )
-            ->withHtmlRoute(path: '/auto/', viewGroup: 'auto', defaultFileTitle: 'welcome')
+            ->withHtmlRoute(path: '/auto/', viewGroup: 'auto', requiresLogin: false, defaultFileTitle: 'welcome')
             ->withoutSession();
     }
 

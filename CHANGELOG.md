@@ -4,6 +4,14 @@ Changes of the yuf skeleton, newest first. A new project copies the skeleton onc
 yuf's [UPGRADE.md](https://github.com/Actra-AG/yuf/blob/main/UPGRADE.md) in existing projects instead. Older
 versions: see the Git tags.
 
+## v1.20.0 (2026-12-10)
+
+- Requires `actra/yuf` ^12.0 and `actra/coding-standard` ^2.7. Both routes set `requiresLogin: false`;
+  `public/index.php` and `docs/views.md` show `requiresLogin: true` with `publicFileTitles:` for login areas, the
+  `__Host-` session cookie and `LoginTarget::remote(rateLimiter:)`.
+- The test helper uses the project directory as base directory: sub-templates from the template data must lie below
+  it.
+
 ## v1.19.0 (2026-11-30)
 
 - Requires `actra/yuf` ^9.0 (`SessionSettings(sameSiteMode:)` replaces `isSameSiteStrict:`, form posts from other
