@@ -4,6 +4,11 @@ Changes of the yuf skeleton, newest first. A new project copies the skeleton onc
 yuf's [UPGRADE.md](https://github.com/Actra-AG/yuf/blob/main/UPGRADE.md) in existing projects instead. Older
 versions: see the Git tags.
 
+## v1.21.0 (2026-12-12)
+
+- Requires `actra/yuf` ^12.1.1. `.env.example.php` shows the optional key `csp` (`reportOnly` locally or on stage,
+  `off` only with `debug`).
+
 ## v1.20.1 (2026-12-10)
 
 - `setup.sh` rejects apostrophes in the copyright holder: they broke the PHP string in `.php-cs-fixer.dist.php`.
