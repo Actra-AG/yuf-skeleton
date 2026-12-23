@@ -30,8 +30,15 @@ App::fromEnvironment(envFilePath: __DIR__ . '/../.env.php', copyrightYear: 2026)
         ),
     )
     // Automatic detection by file name (no viewFactory, nothing registered): /auto/<name>.html uses the class
-    // app\view\auto\php\<name> if it exists, otherwise html/<name>.html is rendered without view
-    ->withHtmlRoute(path: '/auto/', viewGroup: 'auto', requiresLogin: false, defaultFileTitle: 'welcome')
+    // app\view\auto\php\<name>. requiresView: false also shows html/<name>.html without such a class; the default
+    // (true) answers 404. Only for routes whose content files are all public: without view, nothing checks access
+    ->withHtmlRoute(
+        path: '/auto/',
+        viewGroup: 'auto',
+        requiresLogin: false,
+        defaultFileTitle: 'welcome',
+        requiresView: false,
+    )
     // No PHP session needed for this example. A project with login keeps the session when links from other sites
     // (webmail, chat) are opened:
     //   ->withFileSessions(sessionSettings: new SessionSettings(

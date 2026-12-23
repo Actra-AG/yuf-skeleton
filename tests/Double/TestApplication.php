@@ -87,7 +87,13 @@ final readonly class TestApplication
                     create: fn(ViewContext $context): BaseView => new IndexView(context: $context),
                 ),
             )
-            ->withHtmlRoute(path: '/auto/', viewGroup: 'auto', requiresLogin: false, defaultFileTitle: 'welcome')
+            ->withHtmlRoute(
+                path: '/auto/',
+                viewGroup: 'auto',
+                requiresLogin: false,
+                defaultFileTitle: 'welcome',
+                requiresView: false,
+            )
             ->withoutSession();
     }
 

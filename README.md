@@ -4,7 +4,7 @@ A minimal "Hello World" application to start a new project with the [yuf](https:
 
 ## Create a project
 
-**With [DDEV](https://ddev.com)** (needs only DDEV and Git, no local PHP or Composer):
+**With [DDEV](https://ddev.com)** (needs only DDEV 1.25.6 or newer and Git, no local PHP or Composer):
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/Actra-AG/yuf-skeleton/main/setup.sh)
@@ -14,7 +14,7 @@ It asks for the project name, the copyright holder and the license (default: MIT
 directory, fills in the file header and `allowedDomains` (`<name>.ddev.site`), sets `'debug' => true` in `.env.php`,
 makes the first Git commit and opens the Hello World page. Run all further `composer` commands as `ddev composer`.
 
-**Without DDEV:** run `composer create-project actra/yuf-skeleton my-project` with PHP 8.5 and the extensions required
+**Without DDEV:** run `composer create-project actra/yuf-skeleton my-project` with PHP 8.6 and the extensions required
 by yuf. Use a web server with `public/` as the document root, HTTPS (yuf redirects HTTP to HTTPS), and all requests for
 non-existent files sent to `public/index.php` (see `public/.htaccess` for Apache). Add your host name to
 `allowedDomains` in `.env.php`.
@@ -90,9 +90,9 @@ Runs the code style check, PHPStan and the PHPUnit tests. With DDEV: `ddev compo
   `.env.php`.
 - Set `zend.exception_ignore_args=On` in the PHP configuration: stack traces then carry no arguments (passwords,
   tokens) into the error log.
-- Use PHP 8.5.12 or later (fixes the "php2shell" vulnerabilities CVE-2026-109618/109619) and set the request and
-  upload limits of yuf in `php.ini` or the PHP-FPM pool, e.g. `session.upload_progress.enabled=0` and, without
-  upload forms, `file_uploads=0` and `post_max_size=2M`
+- Always use the latest patch release of PHP 8.6 (security fixes) and set the request and upload limits of yuf
+  in `php.ini` or the PHP-FPM pool, e.g. `session.upload_progress.enabled=0` and, without upload forms,
+  `file_uploads=0` and `post_max_size=2M`
   ([yuf: Request and upload limits](vendor/actra/yuf/docs/setup.md#request-and-upload-limits)).
 - Behind a reverse proxy or load balancer, let the web server set `REMOTE_ADDR` to the client address (e.g. Apache
   `mod_remoteip`): yuf reads the client IP from `REMOTE_ADDR` only.

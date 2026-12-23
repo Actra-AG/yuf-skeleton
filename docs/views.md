@@ -36,8 +36,11 @@ For `https://my-project.ddev.site/auto/` (the file name defaults to `welcome.htm
 1. The route `/auto/` with the view group `auto` matches. It has no `viewFactory`.
 2. yuf builds the class name from the view group and the file title: `app\view\auto\php\welcome`, loaded from
    `app/view/auto/php/welcome.php`, and creates it with `new $className(context: $context)`.
-3. If there is no such class (e.g. `/auto/about.html`), the page is rendered from `html/about.html` without view. If
-   there is no content file either, the response is 404.
+3. If there is no such class (e.g. `/auto/about.html`), the page is rendered from `html/about.html` without view,
+   because the route sets `requiresView: false`. If there is no content file either, the response is 404.
+
+By default (`requiresView: true`), a page without view is a 404. Set `requiresView: false` only for routes whose content
+files are all public: without view, nothing checks access.
 
 The class name equals the file title, so these view classes are lowerCamelCase (`welcome`, `contactForm`), as the
 coding standard requires for yuf view classes ([naming.md](../vendor/actra/coding-standard/standards/naming.md),
@@ -59,7 +62,8 @@ section 2). A page without view cannot set values, so the template of `auto` has
 
 **Automatic** (route `/auto/`), to add `/auto/contact.html`:
 
-1. Create `app/view/auto/html/contact.html` with the content. This is enough for a static page.
+1. Create `app/view/auto/html/contact.html` with the content. This is enough for a static page
+   (`requiresView: false`).
 2. If the page needs a view, create `app/view/auto/php/contact.php` with the class `app\view\auto\php\contact` (a copy
    of `welcome`). Nothing has to be registered.
 

@@ -4,6 +4,12 @@ Changes of the yuf skeleton, newest first. A new project copies the skeleton onc
 yuf's [UPGRADE.md](https://github.com/Actra-AG/yuf/blob/main/UPGRADE.md) in existing projects instead. Older
 versions: see the Git tags.
 
+## v1.22.0 (2026-12-23)
+
+- Requires PHP 8.6, `actra/yuf` ^13.0 and `actra/coding-standard` ^2.8. DDEV must be 1.25.6 or newer.
+- The route `/auto/` sets `requiresView: false`: since yuf v13, a page without view class is a 404 by default. Use it
+  only for routes whose content files are all public.
+
 ## v1.21.0 (2026-12-12)
 
 - Requires `actra/yuf` ^12.1.1. `.env.example.php` shows the optional key `csp` (`reportOnly` locally or on stage,

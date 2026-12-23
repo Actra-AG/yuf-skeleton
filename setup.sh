@@ -2,7 +2,7 @@
 # Creates a new project from the yuf skeleton with DDEV, initializes Git and makes the first commit.
 # Usage: bash <(curl -fsSL https://raw.githubusercontent.com/Actra-AG/yuf-skeleton/main/setup.sh)
 # Without arguments it asks; for scripts: setup.sh <project-name> <company> [license]
-# Needs DDEV and Git, no local PHP or Composer.
+# Needs DDEV 1.25.6 or newer (PHP 8.6) and Git, no local PHP or Composer.
 
 set -euo pipefail
 
@@ -49,7 +49,7 @@ fi
 
 mkdir "$name"
 cd "$name"
-ddev config --project-type=php --php-version=8.5
+ddev config --project-type=php --php-version=8.6
 ddev start
 ddev composer create-project actra/yuf-skeleton
 # Apply the DDEV configuration of the skeleton (Apache, document root public/)
